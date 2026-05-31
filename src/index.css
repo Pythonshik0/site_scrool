@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* SINGLE SOURCE OF TRUTH for the page background.
+     Change this hex to match the EXACT background color of your
+     frame_001.jpg ... frame_200.jpg so canvas edges blend seamlessly. */
+  --bg: #0B0B0D;
+  --fg-strong: rgba(255, 255, 255, 0.92);
+  --fg-soft: rgba(255, 255, 255, 0.58);
+  --fg-faint: rgba(255, 255, 255, 0.32);
+  --hairline: rgba(255, 255, 255, 0.08);
+
+  /* Warm sandy section (Architecture / Details) — matches the building stone.
+     Same source-of-truth pattern: change once, ripples everywhere. */
+  --bg-warm: #EDE3CE;
+  --fg-warm-strong: rgba(28, 22, 15, 0.92);
+  --fg-warm-soft: rgba(28, 22, 15, 0.62);
+  --fg-warm-faint: rgba(28, 22, 15, 0.35);
+  --hairline-warm: rgba(28, 22, 15, 0.12);
+
+  /* Interior atmospheric tone — приближение к доминирующему оттенку
+     видео (сумрачный пурпурно-серый). Heart Aerospace pattern: bridge
+     УХОДИТ К этому цвету, Interior СТАРТУЕТ С этого цвета — на стыке
+     цвета совпадают, нет видимого шва. */
+  --bg-interior: #3A3645;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  background-color: var(--bg);
+  font-family: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color: var(--fg-strong);
+  scroll-behavior: auto; /* let Framer Motion own scroll feel */
+}
+
+body {
+  background-color: var(--bg);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar visuals — keep functionality. */
+::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+
+/* Selection */
+::selection {
+  background: var(--fg-strong);
+  color: var(--bg);
+}
