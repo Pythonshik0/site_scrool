@@ -63,7 +63,7 @@ export default function ApplyForm() {
                 placeholder="Интересующая планировка, удобное время"
               />
             </div>
-            <button type="submit" className="btn">Отправить заявку</button>
+            <button type="submit" className="btn btn-solid">Отправить заявку</button>
             <p className="apply-note">
               Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
             </p>

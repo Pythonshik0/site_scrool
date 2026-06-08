@@ -1,22 +1,47 @@
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "../hooks/useInView.js";
+
 /**
- * VideoBanner — full-width видео-баннер в стиле Hero, заголовок h2.
- *
- * <VideoBanner videoSrc="/video/tour.mp4" poster="/photo/tour.jpg"
- *   eyebrow="Видеотур" title="Жизнь в МАКСИМУС" />
+ * VideoBanner — full-width видео-баннер, lazy-load при скролле.
  */
-export default function VideoBanner({ videoSrc, poster, eyebrow, title }) {
+export default function VideoBanner({ videoSources, poster, eyebrow, title }) {
+  const containerRef = useRef(null);
+  const videoRef = useRef(null);
+  const inView = useInView(containerRef);
+  const [videoMounted, setVideoMounted] = useState(false);
+
+  useEffect(() => {
+    if (inView) setVideoMounted(true);
+  }, [inView]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (inView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [inView]);
+
   return (
-    <section className="hero banner">
-      {videoSrc ? (
+    <section ref={containerRef} className="hero banner" id="residences">
+      {videoSources && videoMounted ? (
         <video
+          ref={videoRef}
           className="ph media"
-          src={videoSrc}
           poster={poster}
-          autoPlay
           muted
           loop
           playsInline
-        />
+          preload="metadata"
+        >
+          <source src={videoSources.webm} type="video/webm" />
+          <source src={videoSources.mp4} type="video/mp4" />
+        </video>
+      ) : videoSources ? (
+        <div className="ph banner-loading" aria-hidden="true" />
       ) : (
         <div className="ph">
           <span>video — tour.mp4</span>

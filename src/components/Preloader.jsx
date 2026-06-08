@@ -1,6 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
 
-export default function Preloader({ progress, visible, total = 200 }) {
+export default function Preloader({
+  progress = 0,
+  visible,
+  detail,
+  indeterminate = false,
+}) {
   const pct = Math.round(progress * 100);
 
   return (
@@ -20,21 +25,41 @@ export default function Preloader({ progress, visible, total = 200 }) {
               <span>Загрузка</span>
             </div>
 
-            {/* Hairline progress track */}
             <div className="relative h-px w-full overflow-hidden bg-[var(--hairline)]">
-              <motion.div
-                className="absolute inset-y-0 left-0 bg-[var(--accent)]"
-                style={{ width: `${pct}%` }}
-                transition={{ ease: "linear" }}
-              />
+              {indeterminate ? (
+                <motion.div
+                  className="absolute inset-y-0 bg-[var(--accent)]"
+                  style={{ width: "33%" }}
+                  animate={{ x: ["-100%", "300%"] }}
+                  transition={{
+                    duration: 1.4,
+                    ease: "linear",
+                    repeat: Infinity,
+                  }}
+                />
+              ) : (
+                <motion.div
+                  className="absolute inset-y-0 left-0 bg-[var(--accent)]"
+                  style={{ width: `${pct}%` }}
+                  transition={{ ease: "linear" }}
+                />
+              )}
             </div>
 
             <div className="mt-6 flex w-full items-baseline justify-between tabular-nums">
-              <span className="text-xs text-[color:var(--fg-faint)]">{total} кадров</span>
-              <span className="font-display text-3xl text-[color:var(--fg-strong)]">
-                {String(pct).padStart(3, "0")}
-                <span className="text-[color:var(--fg-faint)]">%</span>
+              <span className="text-xs text-[color:var(--fg-faint)]">
+                {detail ?? "Медиа"}
               </span>
+              {indeterminate ? (
+                <span className="font-display text-xl text-[color:var(--fg-strong)]">
+                  Загрузка...
+                </span>
+              ) : (
+                <span className="font-display text-3xl text-[color:var(--fg-strong)]">
+                  {String(pct).padStart(3, "0")}
+                  <span className="text-[color:var(--fg-faint)]">%</span>
+                </span>
+              )}
             </div>
           </div>
         </motion.div>
